@@ -119,44 +119,42 @@ export const Instructions: React.FC = () => {
   return (
     <DialogWrapper>
       <AnimatedTextBlockWrapper>
-        <h1 className="mb-6 bg-text-primary bg-clip-text pt-1 text-center font-santa text-4.5xl text-transparent sm:text-6.5xl lg:text-7xl">
-          Santa's Ready for Anything
+        <h1 className="mb-6 bg-text-primary bg-clip-text pt-1 text-center font-santa text-4.5xl text-transparent sm:text-6.5xl lg:text-7xl" style={{lineHeight: "1.2"}}>
+          聖誕老人已準備就緒
         </h1>
         <p className="max-w-[650px] text-center  text-base sm:text-lg">
-          See if Santa can keep up with the holiday chaos—share your wishlist,
-          ask crazy questions, test his patience, and find out if you’ve been
-          naughty or nice!
+          跟聖誕老人聊聊吧——分享你的願望清單、問一些有趣的問題、測試他的耐心，看看你今年是乖寶寶還是調皮鬼！
         </p>
-        {/* TODO: add tooltip to provide access to mic */}
+
         <Button
           onClick={handleClick}
           className="relative my-8 sm:my-10"
           disabled={isLoading}
         >
-          Start Conversation with Santa
+          開始與聖誕老人對話
           {getUserMediaError && (
             <div className="absolute  -top-1 left-0 right-0 flex items-center gap-1 text-wrap rounded-lg border bg-red-500 p-2 text-white backdrop-blur-sm">
               <AlertTriangle className="text-red size-4" />
               <p>
-                To chat with Santa, please allow microphone access. Check your
-                browser settings.
+                若要與聖誕老人對話，請允許麥克風存取權限。請檢查你的瀏覽器設定。
               </p>
             </div>
           )}
         </Button>
+
         <div className="mb-4 flex flex-col gap-2 sm:flex-row sm:gap-6">
           <div className="flex items-center gap-2">
             <Mic className="size-6 text-primary" />
-            Mic access is required
+            需要開啟麥克風權限
           </div>
           <div className="flex items-center gap-2">
             <Video className="size-6 text-primary" />
-            Camera access is required
+            需要開啟攝影機權限
           </div>
         </div>
+
         <span className="absolute bottom-6 px-4 text-sm opacity-60 sm:bottom-8 sm:px-8">
-          By starting a conversation, I accept the Terms of Use and acknowledge
-          the Privacy Policy.
+          開始對話即表示你同意《使用條款》並了解《隱私權政策》。
         </span>
       </AnimatedTextBlockWrapper>
     </DialogWrapper>

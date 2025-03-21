@@ -93,7 +93,7 @@ Customize your webhook's setting to change Santa's personality personalize the g
      conversational_context: "You are about to talk to Santa Claus, the jolly figure of holiday cheer...", // Adds context for the conversation
      custom_greeting: "Ho Ho Ho! Merry Christmas! How can Santa help you today?", // Santa's iconic greeting
      properties: {
-       language: "english", // Language for the conversation (30 avalible languages!)
+       language: "zh-TW", // Language for the conversation (30 avalible languages!)
      },
    }),
 
