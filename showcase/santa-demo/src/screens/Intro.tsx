@@ -17,7 +17,9 @@ export const Intro: React.FC = () => {
   // 預設 token 設定
   useEffect(() => {
     if (!token) {
-      setToken("87294885e662454a932dafa71ea96203");
+      // setToken("87294885e662454a932dafa71ea96203");
+      setToken("33bbffa8ba2243648433863a95e721ed");
+      
     }
   }, [token, setToken]);
 

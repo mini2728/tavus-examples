@@ -7,34 +7,34 @@ interface AudioButtonProps extends ButtonProps {
   children?: React.ReactNode;
 }
 
-const AudioButton: React.FC<AudioButtonProps> = ({
-  onClick,
-  children,
-  ...props
-}) => {
-  const audio = useMemo(() => {
-    const audioObj = new Audio(buttonBell);
-    audioObj.volume = 0.7;
-    return audioObj;
-  }, []);
+const AudioButton = React.forwardRef<HTMLButtonElement, AudioButtonProps>(
+  ({ onClick, children, ...props }, ref) => {
+    const audio = useMemo(() => {
+      const audioObj = new Audio(buttonBell);
+      audioObj.volume = 0.7;
+      return audioObj;
+    }, []);
 
-  const handleClick = useCallback(
-    (event: React.MouseEvent<HTMLButtonElement>) => {
-      audio.currentTime = 0;
-      audio.play().catch((error) => {
-        console.warn("Audio playback failed:", error);
-      });
+    const handleClick = useCallback(
+      (event: React.MouseEvent<HTMLButtonElement>) => {
+        audio.currentTime = 0;
+        audio.play().catch((error) => {
+          console.warn("Audio playback failed:", error);
+        });
 
-      onClick?.(event);
-    },
-    [audio, onClick],
-  );
+        onClick?.(event);
+      },
+      [audio, onClick],
+    );
 
-  return (
-    <Button onClick={handleClick} {...props}>
-      {children}
-    </Button>
-  );
-};
+    return (
+      <Button ref={ref} onClick={handleClick} {...props}>
+        {children}
+      </Button>
+    );
+  }
+);
+
+AudioButton.displayName = "AudioButton";
 
 export default AudioButton;
